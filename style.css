@@ -19,3 +19,22 @@
 #packLabel{color:var(--muted);font-size:12px;font-weight:600;margin-top:-4px}
 #packLabel[hidden]{display:none}
 @media(orientation:landscape) and (min-width:600px){#levels>.medium-control{flex:1}#levels .pack-menu{left:0;transform:none}#packLabel{margin-top:0}}
+
+
+/* Eye button: two gentle, synchronized pulses on visually empty cells. */
+.tools #highlightEmpty{display:grid;place-items:center;width:44px;min-width:44px;padding:0}
+#board.highlighting-empty .empty-cell::after{
+  content:'';position:absolute;inset:0;background:#ffea00;
+  opacity:0;pointer-events:none;
+  animation:noverlapEmptyPulse 2s ease-in-out 2;
+}
+@keyframes noverlapEmptyPulse{
+  0%,100%{opacity:0}
+  45%,55%{opacity:.94}
+}
+/* Honor a device preference for reduced motion with an equivalent steady cue. */
+@media(prefers-reduced-motion:reduce){
+  #board.highlighting-empty .empty-cell::after{animation:noverlapEmptyStill 4s steps(1,end) 1}
+}
+@keyframes noverlapEmptyStill{from{opacity:.94}to{opacity:0}}
+@media(max-width:360px){.tools{gap:6px}.tools #auto{padding:0 10px}}
